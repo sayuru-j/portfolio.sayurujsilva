@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayuru J. Silva — Senior Software Engineer and Team Lead</title>
+    <meta
+      name="description"
+      content="Sayuru J. Silva, team lead at FlexiMal, builds Microsoft 365 SaaS with .NET, React and Azure. Open to senior roles in Dubai and Abu Dhabi."
+    />
+    <meta name="author" content="Sayuru J. Silva" />
+    <meta name="theme-color" content="#f2f1ec" />
+    <meta property="og:title" content="Sayuru J. Silva — Senior Software Engineer and Team Lead" />
+    <meta
+      property="og:description"
+      content="Team lead at FlexiMal. Microsoft 365 SaaS with .NET, React, Azure and applied AI. Open to senior roles in Dubai and Abu Dhabi."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("sst-theme");
+          if (stored === "light" || stored === "dark") {
+            document.documentElement.setAttribute("data-theme", stored);
+          }
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var theme = document.querySelector('meta[name="theme-color"]');
+          if (theme) theme.setAttribute("content", dark ? "#000000" : "#f2f1ec");
+          document.documentElement.classList.add("js");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
