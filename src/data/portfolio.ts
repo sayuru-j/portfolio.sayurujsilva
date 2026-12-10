@@ -4,7 +4,7 @@
  * Before this goes to a recruiter, replace:
  * - stats "Production releases" value ("X") with your count
  * - theBRIDGE role, Mail Scanner copy, and the RAG story if the draft is wider than your part
- * - files in public/images, and the CV at public/Sayuru-J-Silva-CV.pdf
+ * - the CV at public/Sayuru-J-Silva-CV.pdf
  *
  * Role lines for theBRIDGE, Mail Scanner, and the RAG project are drafted from
  * the scope described for this page. Tighten them to the work you personally did.
@@ -20,14 +20,16 @@ export type StoryImage = {
 
 export type Story = {
   id: string;
+  name: string;
   kicker: string;
   headline: string;
   deck: string;
-  image: StoryImage;
+  image?: StoryImage;
   story: string[];
   role: string[];
   tags: string[];
   href?: string;
+  embed?: string;
   internalLabel?: string;
 };
 
@@ -66,6 +68,8 @@ export const ui = {
   certificationsHeading: "Certifications",
   tickerLabel: "Front page ticker",
   diagramLabel: "How the multi-tenant Microsoft 365 SaaS is wired",
+  storyTabs: "Projects",
+  splitLabel: "How OneGovern is split across its services",
   footerNote: "Set in Caslon, Playfair & Oswald",
   copyrightName: "Sayuru J. Silva",
 } as const;
@@ -80,14 +84,14 @@ export const edition = {
   volume: 1,
   issue: 1,
   metaLeft: "Vol. 1 · No. 1",
-  metaRight: "Colombo · Open to UAE roles",
+  metaRight: "Colombo",
   kicker: "The lead",
   headline:
     "Intern to Team Lead in 2.5 Years: The Engineer Building Enterprise Microsoft 365 SaaS",
   byline: "By Sayuru J. Silva — Team Lead, FlexiMal (Sydney, remote)",
   lead: [
     "Sayuru J. Silva builds Microsoft 365 software for tenants that have outgrown a plain document library. At FlexiMal, working remotely for the Sydney office, he leads SaaS that lives inside Outlook, Teams and SharePoint. The stack is C# and .NET on Azure, React and TypeScript in the browser, and Azure DevOps on the release path.",
-    "He joined as an intern and was leading a team two and a half years later. Eight engineers took OneGovern to MVP under that lead. He has also been applying retrieval-augmented generation, vector databases, large language models and the Model Context Protocol where the signed-in user's SharePoint permissions have to travel with the question. BSc (Hons) IT, SLIIT. Based in Sri Lanka, relocating to Dubai or Abu Dhabi.",
+    "He joined as an intern and was leading a team two and a half years later. Eight engineers took OneGovern to MVP under that lead. He has also been applying retrieval-augmented generation, vector databases, large language models and the Model Context Protocol where the signed-in user's SharePoint permissions have to travel with the question. BSc (Hons) IT, SLIIT.",
   ],
   portrait: {
     src: "/images/sayuru-j-silva.png",
@@ -126,20 +130,15 @@ export const stats: Stat[] = [
 export const work = {
   kicker: "Microsoft 365",
   headline: "The Work",
+  note: "Live sites for FlexiMal products are demos.",
   leadId: "onegovern",
   stories: [
     {
       id: "onegovern",
+      name: "OneGovern",
       kicker: "MVP · Governance",
       headline: "A Lower-Cost Rival to SysKit for Microsoft 365 Governance",
       deck: "An executive score, then the stale access, guests, sharing links and ownerless sites underneath it.",
-      image: {
-        src: "/images/onegovern.svg",
-        alt: "Placeholder screen of the OneGovern governance desk",
-        caption: "The governance home. Score, access findings, and file lifecycle on one desk.",
-        width: 1200,
-        height: 600,
-      },
       story: [
         "OneGovern puts an executive governance score on the tenant. Under the score: stale access, guests who have gone quiet, sharing links left open (some of them anonymous), sites with nobody listed as owner, and a view of how files age.",
         "Microsoft Graph delta queries bring the changes in. Each customer is its own tenant, so one company's inventory stays out of another's.",
@@ -150,9 +149,11 @@ export const work = {
       ],
       tags: ["React", "TypeScript", ".NET", "Microsoft Graph", "Cosmos DB", "Azure"],
       href: "https://onegovern.vercel.app/",
+      embed: "https://onegovern.vercel.app/",
     },
     {
       id: "thebridge",
+      name: "theBRIDGE",
       kicker: "SaaS · Microsoft 365",
       headline: "Outlook, Teams and SharePoint, Finally Working Together",
       deck: "Drag mail into SharePoint with its metadata, then let cloud rules keep working after Outlook is closed.",
@@ -185,6 +186,7 @@ export const work = {
     },
     {
       id: "oneclick",
+      name: "OneClick",
       kicker: "In production · SharePoint",
       headline: "Breaking SharePoint's 5,000-Item Barrier",
       deck: "Libraries past a million items, searched without waiting for the SharePoint indexer.",
@@ -208,6 +210,7 @@ export const work = {
     },
     {
       id: "mail-scanner",
+      name: "Mail Scanner",
       kicker: "Nearing release",
       headline: "An Internal Mail Scanner, Close to Release",
       deck: "Sign-in through Azure AD, with the mail it keeps stored in Azure Blob Storage.",
@@ -227,6 +230,7 @@ export const work = {
     },
     {
       id: "rag",
+      name: "RAG",
       kicker: "Personal project · AI",
       headline: "AI Answers That Respect Who Can See What",
       deck: "A personal project. The answer is drawn only from SharePoint files that account can already open.",
@@ -303,6 +307,33 @@ export const architecture = {
   ] satisfies Caption[],
 };
 
+export const onegovernSplit = {
+  kicker: "OneGovern",
+  headline: "How the Product Is Split",
+  services: [
+    {
+      title: "React client",
+      text: "Vite, TypeScript, and MSAL on Azure Static Web Apps. Entra signs the person in. The shell calls AccessCTRL and Data Sentinel.",
+    },
+    {
+      title: "AccessCTRL",
+      text: "The access API. The lanes are Mirror, Trail, Lens, Sweep, Outsider, and Exposure.",
+    },
+    {
+      title: "Data Sentinel",
+      text: "Audit events, file activity, inactivity, reports, and lifecycle policy previews. A preview does not move or delete files.",
+    },
+    {
+      title: "Tenant Crawler",
+      text: "The shared inventory. App-only Graph, a certificate from Key Vault, and drive-item delta. AccessCTRL and Data Sentinel read this. They do not crawl Graph themselves.",
+    },
+    {
+      title: "Cosmos DB",
+      text: "tenant-files, delta cursors, and user-effective-access. Lens reads the effective-access index.",
+    },
+  ],
+};
+
 export const skills = {
   kicker: "Classifieds",
   headline: "Skills",
@@ -340,19 +371,17 @@ export const skills = {
 
 export const contact = {
   kicker: "Letters to the Editor",
-  headline: "Colombo, Relocating to the UAE",
-  note: "Team lead at FlexiMal, working remotely from Sri Lanka for the Sydney office, and relocating to the UAE. BSc (Hons) IT, SLIIT. For a senior .NET role in Dubai or Abu Dhabi, use the email, the CV, or the profiles.",
+  headline: "From the Desk",
+  note: "Team lead at FlexiMal, working remotely from Sri Lanka for the Sydney office. BSc (Hons) IT, SLIIT. Use the email, the CV, or the profiles.",
 };
 
 export const ticker = [
-  "Open to senior .NET roles in Dubai & Abu Dhabi",
   "AI-200 in progress",
   "OneGovern MVP delivered",
   "OneClick in production",
   "theBRIDGE in market",
   "Mail Scanner nearing release",
   "1M+ SharePoint items handled",
-  "Relocating from Colombo",
 ];
 
 export const statsHeading = "By the Numbers";
